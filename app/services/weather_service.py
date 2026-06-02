@@ -42,6 +42,7 @@ class WeatherService:
     def get_forecast(self, city: str) -> list[ForecastEntry]:
         """Retourne les prévisions sur 24h pour une ville."""
         raw = self._repo.fetch_forecast_by_city(city)
+        # Normalize each forecast entry into the domain model.
         return [self._parse_forecast_entry(entry) for entry in raw.get("list", [])]
 
     def celsius_to_fahrenheit(self, celsius: float) -> float:

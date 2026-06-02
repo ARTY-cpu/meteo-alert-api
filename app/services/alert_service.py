@@ -26,6 +26,7 @@ class OutdoorService:
 
     def can_go_outside(self, city: str) -> OutdoorResult:
         w = self._weather.get_current_weather(city)
+        # Apply the outdoor rules to current conditions.
         raining = any(kw in w.description.lower() for kw in RAIN_KEYWORDS)
         temp_ok = TEMP_MIN <= w.temperature <= TEMP_MAX
         wind_ok = w.wind_speed < WIND_MAX
