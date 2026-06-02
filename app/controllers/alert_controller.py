@@ -3,6 +3,7 @@ Controller : GET /can-go-outside/{city}
 """
 from fastapi import APIRouter, HTTPException, Path
 from pydantic import BaseModel
+
 from app.services.alert_service import OutdoorService
 
 router = APIRouter(tags=["Sortie"])
@@ -19,7 +20,12 @@ class OutdoorResponse(BaseModel):
 
 
 @router.get("/can-go-outside/{city}", response_model=OutdoorResponse)
-def can_go_outside(city: str = Path(..., example="Paris")):
+def can_go_outside(
+    city: str = Path(
+        ...,
+        openapi_examples={"exemple": {"summary": "Ville", "value": "Paris"}},
+    )
+):
     try:
         result = _service.can_go_outside(city)
         return OutdoorResponse(**result.__dict__)

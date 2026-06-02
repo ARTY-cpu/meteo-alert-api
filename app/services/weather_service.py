@@ -3,6 +3,7 @@ Couche Services : logique métier météo.
 Transforme les données brutes de la couche Data en modèles propres.
 """
 from dataclasses import dataclass
+
 from app.data.weather_repository import WeatherRepository
 
 

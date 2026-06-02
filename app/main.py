@@ -1,9 +1,25 @@
 """
 Point d'entrée de l'application FastAPI.
 """
+import sys
+
+from dotenv import load_dotenv
+
+try:
+    import python_multipart
+except ImportError:
+    python_multipart = None
+else:
+    # Avoid PendingDeprecationWarning from Starlette importing `multipart`.
+    sys.modules.setdefault("multipart", python_multipart)
+
 from fastapi import FastAPI
-from app.controllers.weather_controller import router as weather_router
+
 from app.controllers.alert_controller import router as outdoor_router
+from app.controllers.weather_controller import router as weather_router
+
+# Load .env early so OPENWEATHER_API_KEY is available at startup.
+load_dotenv()
 
 app = FastAPI(
     title="Météo & Recommandation de sortie",

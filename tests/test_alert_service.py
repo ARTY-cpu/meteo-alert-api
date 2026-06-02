@@ -1,10 +1,12 @@
 """
 Tests unitaires de OutdoorService.
 """
-import pytest
 from unittest.mock import MagicMock
-from app.services.alert_service import OutdoorService, TEMP_MIN, TEMP_MAX, WIND_MAX
-from app.services.weather_service import WeatherService, WeatherData
+
+import pytest
+
+from app.services.alert_service import TEMP_MAX, TEMP_MIN, WIND_MAX, OutdoorService
+from app.services.weather_service import WeatherData, WeatherService
 
 
 def make_weather(**kwargs) -> WeatherData:

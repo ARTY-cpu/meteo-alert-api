@@ -3,6 +3,7 @@ Couche Controller : routes HTTP pour la météo.
 """
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
+
 from app.services.weather_service import WeatherService
 
 router = APIRouter(prefix="/weather", tags=["Météo"])
@@ -35,7 +36,13 @@ class ForecastEntryResponse(BaseModel):
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 @router.get("/current", response_model=WeatherResponse, summary="Météo actuelle d'une ville")
-def get_current_weather(city: str = Query(..., description="Nom de la ville", example="Paris")):
+def get_current_weather(
+    city: str = Query(
+        ...,
+        description="Nom de la ville",
+        openapi_examples={"exemple": {"summary": "Ville", "value": "Paris"}},
+    )
+):
     try:
         data = _service.get_current_weather(city)
         return WeatherResponse(**data.__dict__)
@@ -44,7 +51,13 @@ def get_current_weather(city: str = Query(..., description="Nom de la ville", ex
 
 
 @router.get("/forecast", response_model=list[ForecastEntryResponse], summary="Prévisions 24h")
-def get_forecast(city: str = Query(..., description="Nom de la ville", example="Lyon")):
+def get_forecast(
+    city: str = Query(
+        ...,
+        description="Nom de la ville",
+        openapi_examples={"exemple": {"summary": "Ville", "value": "Lyon"}},
+    )
+):
     try:
         entries = _service.get_forecast(city)
         return [ForecastEntryResponse(**e.__dict__) for e in entries]
@@ -57,6 +70,12 @@ def get_forecast(city: str = Query(..., description="Nom de la ville", example="
     summary="Conversion °C → °F",
     response_model=dict,
 )
-def convert_temperature(celsius: float = Query(..., description="Température en °C", example=20.0)):
+def convert_temperature(
+    celsius: float = Query(
+        ...,
+        description="Température en °C",
+        openapi_examples={"exemple": {"summary": "Température", "value": 20.0}},
+    )
+):
     fahrenheit = _service.celsius_to_fahrenheit(celsius)
     return {"celsius": celsius, "fahrenheit": fahrenheit}

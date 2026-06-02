@@ -3,6 +3,7 @@ Service : peut-on sortir aujourd'hui ?
 Règles : pas de pluie, température entre 15°C et 25°C, vent < 5 m/s.
 """
 from dataclasses import dataclass
+
 from app.services.weather_service import WeatherService
 
 RAIN_KEYWORDS = ("pluie", "rain", "drizzle", "bruine", "averse", "orage", "thunderstorm", "shower")

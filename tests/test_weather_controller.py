@@ -3,11 +3,13 @@ Tests web du WeatherController.
 Le WeatherService est mocké via dependency_overrides de FastAPI.
 Aucun appel réseau réel.
 """
+from unittest.mock import patch
+
 import pytest
 from fastapi.testclient import TestClient
-from unittest.mock import MagicMock, patch
+
 from app.main import app
-from app.services.weather_service import WeatherData, ForecastEntry
+from app.services.weather_service import ForecastEntry, WeatherData
 
 # ── Données de test ───────────────────────────────────────────────────────────
 

@@ -2,10 +2,12 @@
 Tests unitaires de WeatherService.
 La couche Data est mockée : aucun appel réseau réel.
 """
-import pytest
 from unittest.mock import MagicMock
-from app.services.weather_service import WeatherService, WeatherData, ForecastEntry
+
+import pytest
+
 from app.data.weather_repository import WeatherRepository
+from app.services.weather_service import ForecastEntry, WeatherData, WeatherService
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
