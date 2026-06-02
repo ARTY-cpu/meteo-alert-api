@@ -23,3 +23,58 @@ jobs:
 
       - name: Linter ruff
         run: ruff check app/ tests/
+
+  test:
+    name: Tests & Couverture
+    runs-on: ubuntu-latest
+    needs: lint
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer les tests avec couverture
+        run: |
+          pytest tests/ \
+            --cov=app \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --cov-report=html:htmlcov \
+            -v
+
+      - name: Vérifier seuil de couverture (80%)
+        run: pytest tests/ --cov=app --cov-fail-under=80 -q
+
+      - name: Upload rapport de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: htmlcov/
+
+  build:
+    name: Build Docker
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image Docker
+        run: docker build -t meteo-alert-api:${{ github.sha }} .
+
+      - name: Vérifier que le conteneur démarre
+        run: |
+          docker run -d --name test_container \
+            -e OPENWEATHER_API_KEY=test_key \
+            -p 8000:8000 \
+            meteo-alert-api:${{ github.sha }}
+          sleep 3
+          curl -f http://localhost:8000/health || (docker logs test_container && exit 1)
+          docker stop test_container
